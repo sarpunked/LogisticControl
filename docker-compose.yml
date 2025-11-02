@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 
 services:
   postgres:
@@ -23,7 +23,7 @@ services:
 
   gateway:
     build:
-      context: ./gateway/gateway
+      context: ./gateway
       dockerfile: Dockerfile
     container_name: gateway
     ports:
@@ -39,9 +39,7 @@ services:
     restart: unless-stopped
 
   ms-costos:
-    build:
-      context: ./ms-costos/ms-costos
-      dockerfile: Dockerfile
+    build: ./ms-costos
     container_name: ms-costos
     ports:
       - "8081:8081"
@@ -61,7 +59,7 @@ services:
 
   ms-flota:
     build:
-      context: ./ms-flota/ms-flota
+      context: ./ms-flota
       dockerfile: Dockerfile
     container_name: ms-flota
     ports:
@@ -82,7 +80,7 @@ services:
 
   ms-logistica:
     build:
-      context: ./ms-logistica/ms-logistica
+      context: ./ms-logistica
       dockerfile: Dockerfile
     container_name: ms-logistica
     ports:
