@@ -7,11 +7,10 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @SpringBootApplication
 @EntityScan(basePackages = "backend.noche._k8.ms_costos.entidades")
-@EnableJpaRepositories(basePackages = "backend.noche._k8.ms_costos.repositorios")
+@EnableJpaRepositories(basePackages = "backend.noche._k8.ms_costos.repository")
 public class MsCostosApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(MsCostosApplication.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(MsCostosApplication.class, args);
+    }
 }

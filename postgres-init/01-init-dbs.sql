@@ -1,9 +1,15 @@
 -- 01-init-dbs.sql
 -- Script de inicialización de la base de datos PostgreSQL (para docker-entrypoint-initdb.d)
 
--- 1) Crear la base de datos principal
--- (CREATE DATABASE no soporta IF NOT EXISTS en versiones antiguas; en la primera inicialización no existirá)
-CREATE DATABASE backend_db;
+-- 1) Crear la base de datos principal (si no existe)
+-- Usamos un DO block para evitar que el script falle si la DB ya existe
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT FROM pg_database WHERE datname = 'backend_db') THEN
+        PERFORM pg_sleep(0); -- placeholder to run in PL/pgSQL context
+        EXECUTE 'CREATE DATABASE backend_db';
+    END IF;
+END$$;
 
 -- Si necesitás otras bases, crealas aquí (opcional)
 -- CREATE DATABASE other_db;
