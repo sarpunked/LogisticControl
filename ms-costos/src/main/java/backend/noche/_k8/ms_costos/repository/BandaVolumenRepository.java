@@ -1,4 +1,4 @@
-package backend.noche._k8.ms_costos.repositorios;
+package backend.noche._k8.ms_costos.repository;
 
 import backend.noche._k8.ms_costos.entidades.BandaVolumen;
 import org.springframework.data.jpa.repository.JpaRepository;

@@ -28,8 +28,8 @@ public class Ubicacion implements Serializable {
 private Long id;
 
 
-@Column(name = "DIRECCION_TEXTUAL", length = 200)
-private String direccionTextual;
+	@Column(name = "DIRECCION_TEXTUAL", length = 200)
+	private String direccion;
 
 
 @Column(name = "LAT", precision = 10, scale = 6, nullable = false)

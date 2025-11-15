@@ -79,5 +79,5 @@ private BigDecimal tiempoRealHs;
 
 @CreationTimestamp
 @Column(name = "FC_CREACION", nullable = false, updatable = false)
-private LocalDateTime fcCreacion;
+private LocalDateTime fechaCreacion;
 }

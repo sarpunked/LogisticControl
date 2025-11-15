@@ -1,4 +1,4 @@
-package backend.noche._k8.ms_flota.repositorios;
+package backend.noche._k8.ms_flota.repository;
 
 import backend.noche._k8.ms_flota.entidades.Camion;
 import org.springframework.data.jpa.repository.JpaRepository;
