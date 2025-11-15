@@ -1,8 +1,9 @@
 package backend.noche._k8.ms_flota.repository;
 
-import backend.noche._k8.ms_flota.entidades.BloqueoDisponibilidad;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+
+import backend.noche._k8.ms_flota.entities.BloqueoDisponibilidad;
 
 import java.util.List;
 
