@@ -1,0 +1,79 @@
+# src/main/resources/application.yml
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # 👇 Cambiá esto según tu Keycloak (host/puerto/realm)
+          # Si en docker-compose el servicio se llama "keycloak", suele ser algo así:
+          issuer-uri: http://keycloak:8080/realms/tpi-realm
+
+  cloud:
+    gateway:
+      # IMPORTANTE: como tu pom usa spring-cloud-starter-gateway-server-webmvc,
+      # la configuración va bajo "gateway.mvc"
+      mvc:
+        routes:
+          # ==========================
+          # Microservicio LOGÍSTICA
+          # ==========================
+          - id: logistica-service
+            uri: http://logistica-service:8083
+            predicates:
+              - Path=/api/logistica/**
+            filters:
+              - StripPrefix=1
+              - name: CircuitBreaker
+                args:
+                  name: logisticaCB
+                  fallbackUri: forward:/fallback/logistica
+
+          # ==========================
+          # Microservicio FLOTA
+          # ==========================
+          - id: flota-service
+            uri: http://flota-service:8082
+            predicates:
+              - Path=/api/flota/**
+            filters:
+              - StripPrefix=1
+              - name: CircuitBreaker
+                args:
+                  name: flotaCB
+                  fallbackUri: forward:/fallback/flota
+
+          # ==========================
+          # Microservicio COSTOS
+          # ==========================
+          - id: costo-service
+            uri: http://costo-service:8081
+            predicates:
+              - Path=/api/costos/**
+            filters:
+              - StripPrefix=1
+              - name: CircuitBreaker
+                args:
+                  name: costosCB
+                  fallbackUri: forward:/fallback/costos
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# URLs que usa el AggregatedOpenApiController (podés no ponerlas,
+# tiene defaults; pero así quedan alineadas con docker-compose)
+services:
+  logistica:
+    api-docs-url: http://logistica-service:8083/v3/api-docs
+  flota:
+    api-docs-url: http://flota-service:8082/v3/api-docs
+  costos:
+    api-docs-url: http://costo-service:8081/v3/api-docs
