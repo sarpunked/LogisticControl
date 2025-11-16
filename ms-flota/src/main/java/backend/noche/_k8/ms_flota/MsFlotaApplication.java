@@ -6,7 +6,7 @@ import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @SpringBootApplication
-@EntityScan(basePackages = "backend.noche._k8.ms_flota.entidades")
+@EntityScan(basePackages = "backend.noche._k8.ms_flota.entities")
 @EnableJpaRepositories(basePackages = "backend.noche._k8.ms_flota.repository")
 public class MsFlotaApplication {
 
