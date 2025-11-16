@@ -15,7 +15,7 @@ import lombok.Setter;
 @AllArgsConstructor
 public class BloqueoDisponibilidadCloseDto {
 
-    @NotNull
+    
     private LocalDateTime hasta;
 
     @AssertTrue(message = "La fecha 'hasta' debe ser posterior al momento actual")
