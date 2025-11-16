@@ -18,6 +18,6 @@ public class CamionCreateDto {
     private BigDecimal costoBaseKm;
     @NotNull
     private BigDecimal consumoPromLitrosKm;
-    private Boolean disponible = true;
+    private Boolean disponible;
     private Long transportistaId;
 }
