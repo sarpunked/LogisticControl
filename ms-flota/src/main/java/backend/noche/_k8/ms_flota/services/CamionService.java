@@ -26,7 +26,7 @@ public class CamionService {
         this.camionMapper = camionMapper;
     }
     
-    public List<CamionDto> getAllTrucks(CamionCreateDto camionCreateDto) {
+    public List<CamionDto> getAllTrucks() {
         List<CamionDto> camiones = camionRepository.findAll()
             .stream()
             .map(camionMapper::toDto)
