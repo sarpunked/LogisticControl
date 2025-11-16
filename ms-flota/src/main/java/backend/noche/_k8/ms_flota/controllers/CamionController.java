@@ -32,7 +32,7 @@ public class CamionController {
 
     @GetMapping
     public List<CamionDto> getAll() {
-        return camionService.getAllTrucks(null);
+        return camionService.getAllTrucks();
     }
 
     @GetMapping("/{id}")
