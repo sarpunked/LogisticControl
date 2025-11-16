@@ -34,13 +34,10 @@ public class CamionService {
         return camiones;
     }
 
-    public Optional<CamionDto> getOneTruck(Long id) {
-        Optional<CamionDto> camion = camionRepository.findById(id)
-                .map(camionMapper::toDto);
-        if (camion.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Camion no encontrado");
-        }
-        return camion;
+    public CamionDto getOneTruck(Long id) {
+        Camion camion = camionRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Camion no encontrado"));
+        return camionMapper.toDto(camion);
     }
 
     public CamionDto createTruck(CamionCreateDto camionCreateDto) {
