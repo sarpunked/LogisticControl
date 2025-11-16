@@ -51,7 +51,7 @@ public class CamionService {
 
     public CamionDto updateTruck(Long id, CamionUpdateDto camionCreateDto) {
         Camion camion = camionRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Camión no encontrado"));
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Camión no encontrado"));
         camionMapper.updateEntity(camionCreateDto, camion);
         Camion updatedCamion = camionRepository.save(camion);
         return camionMapper.toDto(updatedCamion);
