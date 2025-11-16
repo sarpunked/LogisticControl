@@ -1,4 +1,4 @@
-package backend.noche._k8.ms_flota.entidades;
+package backend.noche._k8.ms_flota.entities;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
