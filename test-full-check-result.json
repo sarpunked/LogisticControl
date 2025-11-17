@@ -7,31 +7,31 @@
         "container":  "keycloak"
     },
     {
-        "ok":  false,
+        "ok":  true,
         "url":  "http://localhost:8080/actuator/health",
         "name":  "Gateway health",
-        "code":  401,
+        "code":  200,
         "container":  "gateway"
     },
     {
-        "ok":  false,
+        "ok":  true,
         "url":  "http://localhost:8083/actuator/health",
         "name":  "ms-logistica health",
-        "code":  404,
+        "code":  200,
         "container":  "ms-logistica"
     },
     {
-        "ok":  false,
+        "ok":  true,
         "url":  "http://localhost:8081/actuator/health",
         "name":  "ms-costos health",
-        "code":  401,
+        "code":  200,
         "container":  "ms-costos"
     },
     {
-        "ok":  false,
+        "ok":  true,
         "url":  "http://localhost:18082/actuator/health",
         "name":  "ms-flota health",
-        "code":  401,
+        "code":  200,
         "container":  "ms-flota"
     },
     {
@@ -42,24 +42,24 @@
         "container":  "ms-logistica"
     },
     {
-        "ok":  false,
+        "ok":  true,
         "url":  "http://localhost:8081/calculos-costo",
         "name":  "ms-costos calculos-costo",
-        "code":  401,
+        "code":  200,
         "container":  "ms-costos"
     },
     {
-        "ok":  false,
+        "ok":  true,
         "url":  "http://localhost:18082/transportistas",
         "name":  "ms-flota transportistas",
-        "code":  401,
+        "code":  200,
         "container":  "ms-flota"
     },
     {
-        "ok":  false,
-        "url":  "http://localhost:8080/logistica/clientes",
+        "ok":  true,
+        "url":  "http://localhost:8080/api/logistica/clientes",
         "name":  "Gateway -\u003e logistica via gateway",
-        "code":  401,
+        "code":  200,
         "container":  "gateway"
     }
 ]

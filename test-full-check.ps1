@@ -27,15 +27,15 @@ try {
 # Mapeo de endpoints a contenedores para logs
 $checks = @(
     @{ name='Keycloak root'; url="$keycloak/"; auth=$false; container='keycloak' },
-    @{ name='Gateway health'; url='http://localhost:8080/actuator/health'; auth=$true; container='gateway' },
-    @{ name='ms-logistica health'; url='http://localhost:8083/actuator/health'; auth=$true; container='ms-logistica' },
-    @{ name='ms-costos health'; url='http://localhost:8081/actuator/health'; auth=$true; container='ms-costos' },
-    @{ name='ms-flota health'; url='http://localhost:18082/actuator/health'; auth=$true; container='ms-flota' },
+    @{ name='Gateway health'; url='http://localhost:8080/actuator/health'; auth=$false; container='gateway' },
+    @{ name='ms-logistica health'; url='http://localhost:8083/actuator/health'; auth=$false; container='ms-logistica' },
+    @{ name='ms-costos health'; url='http://localhost:8081/actuator/health'; auth=$false; container='ms-costos' },
+    @{ name='ms-flota health'; url='http://localhost:18082/actuator/health'; auth=$false; container='ms-flota' },
 
     @{ name='ms-logistica clientes'; url='http://localhost:8083/logistica/clientes'; auth=$true; container='ms-logistica' },
     @{ name='ms-costos calculos-costo'; url='http://localhost:8081/calculos-costo'; auth=$true; container='ms-costos' },
     @{ name='ms-flota transportistas'; url='http://localhost:18082/transportistas'; auth=$true; container='ms-flota' },
-    @{ name='Gateway -> logistica via gateway'; url='http://localhost:8080/logistica/clientes'; auth=$true; container='gateway' }
+    @{ name='Gateway -> logistica via gateway'; url='http://localhost:8080/api/logistica/clientes'; auth=$true; container='gateway' }
 )
 
 $results = @()

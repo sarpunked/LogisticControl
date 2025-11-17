@@ -79,6 +79,9 @@ public class SecurityConfig {
                 // =====================
 
                 // --- CLIENTE ---
+                .pathMatchers(HttpMethod.GET, "/api/logistica/clientes/**")
+                    .hasAnyRole(ROLE_CLIENTE, ROLE_ADMINISTRADOR)
+
                 .pathMatchers(HttpMethod.POST, "/api/logistica/pedidos/**")
                     .hasAnyRole(ROLE_CLIENTE, ROLE_ADMINISTRADOR)
 
