@@ -3,6 +3,7 @@ package backend.noche._k8.ms_flota.controllers;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,22 +32,26 @@ public class CamionController {
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public List<CamionDto> getAll() {
         return camionService.getAllTrucks();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public CamionDto getById(@PathVariable Long id) {
-        return camionService.getOneTruck(id).orElseThrow();
+        return camionService.getOneTruck(id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public CamionDto create(@Valid @RequestBody CamionCreateDto dto) {
         return camionService.createTruck(dto);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public CamionDto update(@PathVariable Long id,
                             @Valid @RequestBody CamionUpdateDto dto) {
         return camionService.updateTruck(id, dto);

@@ -9,16 +9,18 @@ import backend.noche._k8.ms_logistica.repository.TramoRepository;
 import backend.noche._k8.ms_logistica.service.LogisticaService;
 
 import jakarta.validation.Valid;
+import lombok.Data;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
 
 @RestController
 @RequestMapping("/logistica/solicitudes")
-@RequiredArgsConstructor
+
 public class SolicitudController {
 
     private final LogisticaService logisticaService;
@@ -26,11 +28,22 @@ public class SolicitudController {
     private final RutaRepository rutaRepo;
     private final TramoRepository tramoRepo;
 
+    public SolicitudController(LogisticaService logisticaService, 
+                              SolicitudRepository solicitudRepo,
+                              RutaRepository rutaRepo, 
+                              TramoRepository tramoRepo) {
+        this.logisticaService = logisticaService;
+        this.solicitudRepo = solicitudRepo;
+        this.rutaRepo = rutaRepo;
+        this.tramoRepo = tramoRepo;
+    }
+
 
     // ============================================
     // POST - Crear Solicitud
     // ============================================
     @PostMapping
+    @PreAuthorize("hasAnyRole('CLIENTE', 'ADMINISTRADOR')")
     public ResponseEntity<CrearSolicitudResponse> crearSolicitud(
             @Valid @RequestBody CrearSolicitudRequest request) {
 
@@ -43,6 +56,7 @@ public class SolicitudController {
     // GET - Solicitud por ID
     // ============================================
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('CLIENTE', 'ADMINISTRADOR')")
     public ResponseEntity<SolicitudDTO> obtenerSolicitud(@PathVariable Long id) {
 
         var solicitud = solicitudRepo.findById(id)
@@ -62,6 +76,7 @@ public class SolicitudController {
     // GET - Listar todas las solicitudes
     // ============================================
     @GetMapping
+    @PreAuthorize("hasAnyRole('CLIENTE', 'ADMINISTRADOR')")
     public ResponseEntity<List<SolicitudDTO>> listarSolicitudes() {
 
         var lista = solicitudRepo.findAll();
@@ -83,6 +98,7 @@ public class SolicitudController {
     // GET - Obtener Ruta de una solicitud
     // ============================================
     @GetMapping("/{id}/ruta")
+    @PreAuthorize("hasAnyRole('CLIENTE', 'ADMINISTRADOR')")
     public ResponseEntity<?> obtenerRuta(@PathVariable Long id) {
 
         Ruta ruta = rutaRepo.findBySolicitudId(id)
@@ -101,6 +117,7 @@ public class SolicitudController {
     // GET → Tramos de una ruta
     // ============================================
     @GetMapping("/rutas/{idRuta}/tramos")
+    @PreAuthorize("hasAnyRole('CLIENTE', 'TRANSPORTISTA', 'ADMINISTRADOR')")
     public ResponseEntity<List<TramoDTO>> obtenerTramos(@PathVariable Long idRuta) {
 
         List<Tramo> tramos = tramoRepo.findByRutaIdOrderByOrdenAsc(idRuta);

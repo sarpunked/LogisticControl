@@ -37,10 +37,8 @@ public class SecurityConfig {
 
     // === Roles de negocio (tal cual en Keycloak) ===
     private static final String ROLE_CLIENTE        = "CLIENTE";
-    private static final String ROLE_OPERADOR       = "OPERADOR";
+    private static final String ROLE_ADMINISTRADOR  = "ADMINISTRADOR";
     private static final String ROLE_TRANSPORTISTA  = "TRANSPORTISTA";
-    // Opcional: si usás también ADMIN en el realm
-    private static final String ROLE_ADMIN          = "ADMIN";
 
     // ClientIDs de Keycloak donde pueden venir los roles (resource_access)
     // Ajustá esto a tu configuración real de Keycloak.
@@ -87,45 +85,45 @@ public class SecurityConfig {
                 // --- CLIENTE ---
                 // Puede registrar un pedido de traslado de contenedor
                 .pathMatchers(HttpMethod.POST, "/api/logistica/pedidos/**")
-                    .hasAnyRole(ROLE_CLIENTE, ROLE_OPERADOR, ROLE_ADMIN)
+                    .hasAnyRole(ROLE_CLIENTE, ROLE_ADMINISTRADOR)
 
                 // Puede consultar el estado actual de su contenedor (seguimiento)
                 .pathMatchers(HttpMethod.GET, "/api/logistica/seguimiento/**")
-                    .hasAnyRole(ROLE_CLIENTE, ROLE_OPERADOR, ROLE_ADMIN)
+                    .hasAnyRole(ROLE_CLIENTE, ROLE_ADMINISTRADOR)
 
                 // Puede ver el costo y tiempo estimado de entrega
                 .pathMatchers(HttpMethod.GET, "/api/costos/**")
-                    .hasAnyRole(ROLE_CLIENTE, ROLE_OPERADOR, ROLE_ADMIN)
+                    .hasAnyRole(ROLE_CLIENTE, ROLE_ADMINISTRADOR)
 
-                // --- OPERADOR / ADMIN ---
+                // --- ADMINISTRADOR ---
                 // Carga y actualiza ciudades, depósitos, tarifas, camiones y contenedores
                 .pathMatchers("/api/logistica/ciudades/**",
                               "/api/logistica/depositos/**",
                               "/api/flota/camiones/**",
                               "/api/logistica/contenedores/**",
                               "/api/costos/tarifas/**")
-                    .hasAnyRole(ROLE_OPERADOR, ROLE_ADMIN)
+                    .hasRole(ROLE_ADMINISTRADOR)
 
                 // Asigna camiones a tramos de traslado
                 .pathMatchers(HttpMethod.POST, "/api/flota/tramos/asignar/**")
-                    .hasAnyRole(ROLE_OPERADOR, ROLE_ADMIN)
+                    .hasRole(ROLE_ADMINISTRADOR)
 
                 // Modifica parámetros de tarifación
                 .pathMatchers(HttpMethod.POST, "/api/costos/tarifas/**")
-                    .hasAnyRole(ROLE_OPERADOR, ROLE_ADMIN)
+                    .hasRole(ROLE_ADMINISTRADOR)
                 .pathMatchers(HttpMethod.PUT, "/api/costos/tarifas/**")
-                    .hasAnyRole(ROLE_OPERADOR, ROLE_ADMIN)
+                    .hasRole(ROLE_ADMINISTRADOR)
 
                 // --- TRANSPORTISTA ---
                 // Puede ver los tramos asignados que tiene
                 .pathMatchers(HttpMethod.GET, "/api/flota/tramos/asignados/**")
-                    .hasAnyRole(ROLE_TRANSPORTISTA, ROLE_OPERADOR, ROLE_ADMIN)
+                    .hasAnyRole(ROLE_TRANSPORTISTA, ROLE_ADMINISTRADOR)
 
                 // Puede registrar un inicio o fin de tramo
                 .pathMatchers(HttpMethod.POST, "/api/flota/tramos/inicio/**")
-                    .hasAnyRole(ROLE_TRANSPORTISTA, ROLE_OPERADOR, ROLE_ADMIN)
+                    .hasAnyRole(ROLE_TRANSPORTISTA, ROLE_ADMINISTRADOR)
                 .pathMatchers(HttpMethod.POST, "/api/flota/tramos/fin/**")
-                    .hasAnyRole(ROLE_TRANSPORTISTA, ROLE_OPERADOR, ROLE_ADMIN)
+                    .hasAnyRole(ROLE_TRANSPORTISTA, ROLE_ADMINISTRADOR)
 
                 // =====================
                 // Cualquier otro endpoint:

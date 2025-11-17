@@ -5,6 +5,7 @@ import backend.noche._k8.ms_costos.repository.TarifaDepositoRepository;
 //import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -31,6 +32,7 @@ public class TarifaDepositoController {
      * @return una lista de todas las tarifas de depósito.
      */
     @GetMapping
+    @PreAuthorize("hasAnyRole('CLIENTE', 'ADMINISTRADOR')")
     public List<TarifaDeposito> findAll() {
         return repo.findAll();
     }
@@ -42,6 +44,7 @@ public class TarifaDepositoController {
      * @throws ResponseStatusException si no se encuentra la tarifa.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('CLIENTE', 'ADMINISTRADOR')")
     public TarifaDeposito findById(@PathVariable Long id) {
         return repo.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Tarifa no encontrada"));
@@ -53,6 +56,7 @@ public class TarifaDepositoController {
      * @return una lista de tarifas de depósito para el depósito especificado.
      */
     @GetMapping("/por-deposito/{idDeposito}")
+    @PreAuthorize("hasAnyRole('CLIENTE', 'ADMINISTRADOR')")
     public List<TarifaDeposito> findByDeposito(@PathVariable Long idDeposito) {
         return repo.findByIdDeposito(idDeposito);
     }
@@ -65,6 +69,7 @@ public class TarifaDepositoController {
      * @throws ResponseStatusException si no se encuentra una tarifa vigente para la fecha.
      */
     @GetMapping("/por-deposito/{idDeposito}/vigente")
+    @PreAuthorize("hasAnyRole('CLIENTE', 'ADMINISTRADOR')")
     public TarifaDeposito vigenteParaFecha(@PathVariable Long idDeposito,
                                            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fecha) {
         return repo.findByIdDeposito(idDeposito).stream()
@@ -82,6 +87,7 @@ public class TarifaDepositoController {
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public TarifaDeposito create(/*@Valid*/ @RequestBody TarifaDeposito body) {
         if (body.getVigenciaHasta() != null && body.getVigenciaHasta().isBefore(body.getVigenciaDesde())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Rango de vigencia inválido");
@@ -97,6 +103,7 @@ public class TarifaDepositoController {
      * @throws ResponseStatusException si no se encuentra la tarifa.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public TarifaDeposito update(@PathVariable Long id, /*@Valid*/ @RequestBody TarifaDeposito body) {
         TarifaDeposito actual = repo.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Tarifa no encontrada"));
@@ -114,6 +121,7 @@ public class TarifaDepositoController {
      */
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public void delete(@PathVariable Long id) {
         if (!repo.existsById(id)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Tarifa no encontrada");

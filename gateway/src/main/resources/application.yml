@@ -10,9 +10,9 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          # 👇 Cambiá esto según tu Keycloak (host/puerto/realm)
-          # Si en docker-compose el servicio se llama "keycloak", suele ser algo así:
+          # URL del issuer de Keycloak en Docker
           issuer-uri: http://keycloak:8080/realms/tpi-realm
+          jwk-set-uri: http://keycloak:8080/realms/tpi-realm/protocol/openid-connect/certs
 
   cloud:
     gateway:
@@ -24,7 +24,7 @@ spring:
           # Microservicio LOGÍSTICA
           # ==========================
           - id: logistica-service
-            uri: http://logistica-service:8083
+            uri: http://ms-logistica:8083
             predicates:
               - Path=/api/logistica/**
             filters:
@@ -38,7 +38,7 @@ spring:
           # Microservicio FLOTA
           # ==========================
           - id: flota-service
-            uri: http://flota-service:8082
+            uri: http://ms-flota:8082
             predicates:
               - Path=/api/flota/**
             filters:
@@ -52,7 +52,7 @@ spring:
           # Microservicio COSTOS
           # ==========================
           - id: costo-service
-            uri: http://costo-service:8081
+            uri: http://ms-costos:8081
             predicates:
               - Path=/api/costos/**
             filters:
@@ -72,8 +72,8 @@ management:
 # tiene defaults; pero así quedan alineadas con docker-compose)
 services:
   logistica:
-    api-docs-url: http://logistica-service:8083/v3/api-docs
+    api-docs-url: http://ms-logistica:8083/v3/api-docs
   flota:
-    api-docs-url: http://flota-service:8082/v3/api-docs
+    api-docs-url: http://ms-flota:8082/v3/api-docs
   costos:
-    api-docs-url: http://costo-service:8081/v3/api-docs
+    api-docs-url: http://ms-costos:8081/v3/api-docs

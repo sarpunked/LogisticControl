@@ -3,6 +3,7 @@ package backend.noche._k8.ms_flota.controllers;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -32,22 +33,26 @@ public class BloqueoDisponibilidadController {
     }
 
     @GetMapping("/camiones-disponibles")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public List<CamionDto> obtenerCamionesDisponibles() {
         return bloqueoService.obtenerCamionesDisponibles();
     }
 
     @GetMapping("/activos")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public List<BloqueoDisponibilidadDto> obtenerBloqueosActivos() {
         return bloqueoService.obtenerBloqueosActivos();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public BloqueoDisponibilidadDto asignarCamion(@Valid @RequestBody BloqueoDisponibilidadCreateDto dto) {
         return bloqueoService.asignarCamionATramo(dto);
     }
 
     @PatchMapping("/{idBloqueo}/finalizar")
+    @PreAuthorize("hasAnyRole('TRANSPORTISTA', 'ADMINISTRADOR')")
     public BloqueoDisponibilidadDto finalizar(@PathVariable Long idBloqueo,
                                               @Valid @RequestBody BloqueoDisponibilidadCloseDto dto) {
         return bloqueoService.finalizarBloqueo(idBloqueo, dto);

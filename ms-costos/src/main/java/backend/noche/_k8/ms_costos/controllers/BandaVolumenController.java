@@ -4,6 +4,7 @@ import backend.noche._k8.ms_costos.entidades.BandaVolumen;
 import backend.noche._k8.ms_costos.repository.BandaVolumenRepository;
 //import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -28,6 +29,7 @@ public class BandaVolumenController {
      * @return una lista de todas las bandas de volumen.
      */
     @GetMapping
+    @PreAuthorize("hasAnyRole('CLIENTE', 'ADMINISTRADOR')")
     public List<BandaVolumen> findAll() {
         return repo.findAll();
     }
@@ -39,6 +41,7 @@ public class BandaVolumenController {
      * @throws ResponseStatusException si no se encuentra la banda.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('CLIENTE', 'ADMINISTRADOR')")
     public BandaVolumen findById(@PathVariable Long id) {
         return repo.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Banda no encontrada"));
@@ -51,6 +54,7 @@ public class BandaVolumenController {
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public BandaVolumen create(/*@Valid*/ @RequestBody BandaVolumen body) {
         return repo.save(body);
     }
@@ -63,6 +67,7 @@ public class BandaVolumenController {
      * @throws ResponseStatusException si no se encuentra la banda.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public BandaVolumen update(@PathVariable Long id, /*@Valid*/ @RequestBody BandaVolumen body) {
         BandaVolumen actual = repo.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Banda no encontrada"));
@@ -79,6 +84,7 @@ public class BandaVolumenController {
      */
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public void delete(@PathVariable Long id) {
         if (!repo.existsById(id)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Banda no encontrada");

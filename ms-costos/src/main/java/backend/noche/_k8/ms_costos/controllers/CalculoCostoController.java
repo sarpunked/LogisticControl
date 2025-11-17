@@ -6,6 +6,7 @@ import backend.noche._k8.ms_costos.repository.BandaVolumenRepository;
 import backend.noche._k8.ms_costos.repository.CalculoCostoRepository;
 //import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -32,6 +33,7 @@ public class CalculoCostoController {
      * @return una lista de todos los cálculos de costo.
      */
     @GetMapping
+    @PreAuthorize("hasAnyRole('CLIENTE', 'ADMINISTRADOR')")
     public List<CalculoCosto> findAll() {
         return repo.findAll();
     }
@@ -43,6 +45,7 @@ public class CalculoCostoController {
      * @throws ResponseStatusException si no se encuentra el cálculo.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('CLIENTE', 'ADMINISTRADOR')")
     public CalculoCosto findById(@PathVariable Long id) {
         return repo.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cálculo no encontrado"));
@@ -54,6 +57,7 @@ public class CalculoCostoController {
      * @return una lista de cálculos de costo para el tramo especificado.
      */
     @GetMapping("/por-tramo/{idTramo}")
+    @PreAuthorize("hasAnyRole('CLIENTE', 'ADMINISTRADOR')")
     public List<CalculoCosto> findByTramo(@PathVariable Long idTramo) {
         return repo.findByIdTramo(idTramo);
     }
@@ -64,6 +68,7 @@ public class CalculoCostoController {
      * @return una lista de cálculos de costo para el camión especificado.
      */
     @GetMapping("/por-camion/{idCamion}")
+    @PreAuthorize("hasAnyRole('CLIENTE', 'ADMINISTRADOR')")
     public List<CalculoCosto> findByCamion(@PathVariable Long idCamion) {
         return repo.findByIdCamion(idCamion);
     }
@@ -76,6 +81,7 @@ public class CalculoCostoController {
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public CalculoCosto create(/*@Valid */@RequestBody CalculoCosto body) {
         if (body.getBanda() == null || body.getBanda().getId() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Se requiere banda de volumen");
@@ -94,6 +100,7 @@ public class CalculoCostoController {
      * @throws ResponseStatusException si no se encuentra el cálculo o si la banda de volumen no existe.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public CalculoCosto update(@PathVariable Long id, /* @Valid */ @RequestBody CalculoCosto body) {
         CalculoCosto actual = repo.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cálculo no encontrado"));
@@ -121,6 +128,7 @@ public class CalculoCostoController {
      */
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public void delete(@PathVariable Long id) {
         if (!repo.existsById(id)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cálculo no encontrado");
