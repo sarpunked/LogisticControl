@@ -16,51 +16,51 @@ spring:
 
   cloud:
     gateway:
-      # IMPORTANTE: como tu pom usa spring-cloud-starter-gateway-server-webmvc,
-      # la configuración va bajo "gateway.mvc"
-      mvc:
-        routes:
-          # ==========================
-          # Microservicio LOGÍSTICA
-          # ==========================
-          - id: logistica-service
-            uri: http://ms-logistica:8083
-            predicates:
-              - Path=/api/logistica/**
-            filters:
-              - StripPrefix=1
-              - name: CircuitBreaker
-                args:
-                  name: logisticaCB
-                  fallbackUri: forward:/fallback/logistica
+      # Para Spring Cloud Gateway MVC (spring-cloud-starter-gateway-server-webmvc)
+      server:
+        webmvc:
+          routes:
+            # ==========================
+            # Microservicio LOGÍSTICA
+            # ==========================
+            - id: logistica-service
+              uri: http://ms-logistica:8083
+              predicates:
+                - Path=/api/logistica/**
+              filters:
+                - StripPrefix=1
+                - name: CircuitBreaker
+                  args:
+                    name: logisticaCB
+                    fallbackUri: forward:/fallback/logistica
 
-          # ==========================
-          # Microservicio FLOTA
-          # ==========================
-          - id: flota-service
-            uri: http://ms-flota:8082
-            predicates:
-              - Path=/api/flota/**
-            filters:
-              - StripPrefix=1
-              - name: CircuitBreaker
-                args:
-                  name: flotaCB
-                  fallbackUri: forward:/fallback/flota
+            # ==========================
+            # Microservicio FLOTA
+            # ==========================
+            - id: flota-service
+              uri: http://ms-flota:8082
+              predicates:
+                - Path=/api/flota/**
+              filters:
+                - StripPrefix=1
+                - name: CircuitBreaker
+                  args:
+                    name: flotaCB
+                    fallbackUri: forward:/fallback/flota
 
-          # ==========================
-          # Microservicio COSTOS
-          # ==========================
-          - id: costo-service
-            uri: http://ms-costos:8081
-            predicates:
-              - Path=/api/costos/**
-            filters:
-              - StripPrefix=1
-              - name: CircuitBreaker
-                args:
-                  name: costosCB
-                  fallbackUri: forward:/fallback/costos
+            # ==========================
+            # Microservicio COSTOS
+            # ==========================
+            - id: costo-service
+              uri: http://ms-costos:8081
+              predicates:
+                - Path=/api/costos/**
+              filters:
+                - StripPrefix=1
+                - name: CircuitBreaker
+                  args:
+                    name: costosCB
+                    fallbackUri: forward:/fallback/costos
 
 management:
   endpoints:

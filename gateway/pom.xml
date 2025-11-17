@@ -35,14 +35,10 @@
     </dependencyManagement>
 
     <dependencies>
-        <!-- Spring Cloud Gateway Server (WebMVC) -->	
-	<dependency>
-		<groupId>org.springframework.cloud</groupId>
-		<artifactId>spring-cloud-starter-gateway</artifactId>
-	</dependency>
+        <!-- Spring Cloud Gateway (WebFlux/Reactivo) -->
         <dependency>
             <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-gateway-server-webmvc</artifactId>
+            <artifactId>spring-cloud-starter-gateway</artifactId>
         </dependency>
 
         <!-- Seguridad básica -->
