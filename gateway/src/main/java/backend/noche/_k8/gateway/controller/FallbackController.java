@@ -8,9 +8,8 @@ import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 import lombok.extern.slf4j.Slf4j;
@@ -33,8 +32,7 @@ public class FallbackController {
     /**
      * Fallback para el microservicio de Logística.
      */
-    @GetMapping("/logistica")
-    @PostMapping("/logistica")
+    @RequestMapping(value = "/logistica", method = {RequestMethod.GET, RequestMethod.POST})
     public ResponseEntity<Map<String, Object>> logisticaFallback() {
         log.warn("🔶 Circuit breaker activated for Logistica service - returning fallback response");
         return buildServiceUnavailableResponse("servicio-logistica", "/fallback/logistica");
@@ -43,8 +41,7 @@ public class FallbackController {
     /**
      * Fallback para el microservicio de Flota.
      */
-    @GetMapping("/flota")
-    @PostMapping("/flota")
+    @RequestMapping(value = "/flota", method = {RequestMethod.GET, RequestMethod.POST})
     public ResponseEntity<Map<String, Object>> flotaFallback() {
         log.warn("🔶 Circuit breaker activated for Flota service - returning fallback response");
         return buildServiceUnavailableResponse("servicio-flota", "/fallback/flota");
@@ -53,8 +50,7 @@ public class FallbackController {
     /**
      * Fallback para el microservicio de Costos.
      */
-    @GetMapping("/costos")
-    @PostMapping("/costos")
+    @RequestMapping(value = "/costos", method = {RequestMethod.GET, RequestMethod.POST})
     public ResponseEntity<Map<String, Object>> costosFallback() {
         log.warn("🔶 Circuit breaker activated for Costos service - returning fallback response");
         return buildServiceUnavailableResponse("servicio-costos", "/fallback/costos");
@@ -63,8 +59,7 @@ public class FallbackController {
     /**
      * Fallback genérico para cualquier otro servicio no categorizado.
      */
-    @GetMapping("/generic")
-    @PostMapping("/generic")
+    @RequestMapping(value = "/generic", method = {RequestMethod.GET, RequestMethod.POST})
     public ResponseEntity<Map<String, Object>> genericFallback() {
         log.warn("🔶 Circuit breaker activated for unknown service - returning generic fallback response");
         return buildServiceUnavailableResponse("unknown", "/fallback/generic");

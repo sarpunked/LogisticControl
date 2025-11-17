@@ -1,0 +1,109 @@
+{
+  "id": "tpi-realm",
+  "realm": "tpi-realm",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "CLIENTE",
+        "description": "Rol para clientes que pueden crear solicitudes y consultar estados"
+      },
+      {
+        "name": "ADMINISTRADOR",
+        "description": "Rol para administradores con acceso completo al sistema"
+      },
+      {
+        "name": "TRANSPORTISTA",
+        "description": "Rol para transportistas que manejan los tramos de transporte"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "tpi-api-gateway",
+      "name": "TPI API Gateway",
+      "enabled": true,
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "protocol": "openid-connect",
+      "redirectUris": [
+        "http://localhost:8080/*",
+        "http://localhost:8084/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8080",
+        "http://localhost:8084",
+        "*"
+      ],
+      "attributes": {
+        "access.token.lifespan": "300"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "cliente1",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "cliente@test.com",
+      "firstName": "Cliente",
+      "lastName": "Test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "cliente123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CLIENTE"
+      ]
+    },
+    {
+      "username": "admin1",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "admin@test.com",
+      "firstName": "Admin",
+      "lastName": "Test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ADMINISTRADOR"
+      ]
+    },
+    {
+      "username": "transportista1",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "transportista@test.com",
+      "firstName": "Transportista",
+      "lastName": "Test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "trans123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "TRANSPORTISTA"
+      ]
+    }
+  ]
+}

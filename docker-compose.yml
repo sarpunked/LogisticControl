@@ -29,7 +29,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: docker
     depends_on:
-      - keycloak          # 👈 agregado
+      - keycloak
       - ms-costos
       - ms-flota
       - ms-logistica
@@ -101,12 +101,14 @@ services:
   keycloak:
     image: quay.io/keycloak/keycloak:26.0
     container_name: keycloak
-    command: start-dev
+    command: 
+      - start-dev
+      - --import-realm
     environment:
       # Config BD (usa el postgres que ya tenés)
       KC_DB: postgres
       KC_DB_URL_HOST: postgres
-      KC_DB_URL_DATABASE: admin
+      KC_DB_URL_DATABASE: backend_db
       KC_DB_USERNAME: admin
       KC_DB_PASSWORD: admin123
 
@@ -116,6 +118,8 @@ services:
 
     ports:
       - "8084:8080"   # afuera usás 8084, adentro sigue siendo 8080
+    volumes:
+      - ./keycloak-config:/opt/keycloak/data/import
     depends_on:
       postgres:
         condition: service_healthy
