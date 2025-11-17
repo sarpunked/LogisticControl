@@ -1,6 +1,7 @@
 {
   "id": "tpi-realm",
   "realm": "tpi-realm",
+  "displayName": "TPI Logistica Realm",
   "enabled": true,
   "sslRequired": "external",
   "registrationAllowed": false,
@@ -9,6 +10,11 @@
   "bruteForceProtected": false,
   "loginWithEmailAllowed": true,
   "duplicateEmailsAllowed": false,
+  "verifyEmail": false,
+  "accessTokenLifespan": 300,
+  "accessTokenLifespanForImplicitFlow": 900,
+  "actionTokenGeneratedByAdminLifespan": 43200,
+  "actionTokenGeneratedByUserLifespan": 300,
   "roles": {
     "realm": [
       {
@@ -30,24 +36,43 @@
       "clientId": "tpi-api-gateway",
       "name": "TPI API Gateway",
       "enabled": true,
+      "clientAuthenticatorType": "client-secret",
       "publicClient": false,
       "serviceAccountsEnabled": true,
       "directAccessGrantsEnabled": true,
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "protocol": "openid-connect",
+      "secret": "tpi-gateway-secret",
       "redirectUris": [
         "http://localhost:8080/*",
-        "http://localhost:8084/*"
+        "http://localhost:8084/*",
+        "http://gateway:8080/*"
       ],
       "webOrigins": [
         "http://localhost:8080",
         "http://localhost:8084",
+        "http://gateway:8080",
         "*"
       ],
       "attributes": {
-        "access.token.lifespan": "300"
+        "access.token.lifespan": "300",
+        "use.refresh.tokens": "true"
       }
+    },
+    {
+      "clientId": "servicio-logistica",
+      "name": "Servicio Logistica",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "protocol": "openid-connect",
+      "secret": "lOrYPpZVe9mQ8nX2k7jLm4pQ5rS6tU9v",
+      "redirectUris": [
+        "http://localhost:8083/*",
+        "http://ms-logistica:8083/*"
+      ]
     }
   ],
   "users": [
@@ -66,7 +91,8 @@
         }
       ],
       "realmRoles": [
-        "CLIENTE"
+        "CLIENTE",
+        "user"
       ]
     },
     {
@@ -84,7 +110,8 @@
         }
       ],
       "realmRoles": [
-        "ADMINISTRADOR"
+        "ADMINISTRADOR",
+        "user"
       ]
     },
     {
@@ -102,7 +129,8 @@
         }
       ],
       "realmRoles": [
-        "TRANSPORTISTA"
+        "TRANSPORTISTA",
+        "user"
       ]
     }
   ]

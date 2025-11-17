@@ -21,11 +21,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
-
-/**
- * Configuración de seguridad para el microservicio de costos.
- * Valida JWT emitidos por Keycloak y extrae roles.
- */
+import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity(prePostEnabled = true)
@@ -40,10 +36,17 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+            // Agregar el filtro que permite /actuator ANTES de cualquier validación JWT
+            .addFilterBefore(new ActuatorPublicFilter(), BasicAuthenticationFilter.class)
+            // IMPORTANTE: Solo aplicar seguridad a rutas que NO sean /actuator
+            .securityMatcher("/**")
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/actuator/**").permitAll()
+                // Permitir acceso público a /actuator sin validación JWT
+                .requestMatchers("/actuator", "/actuator/**").permitAll()
+                .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                // Todos los demás requests requieren autenticación
                 .anyRequest().authenticated()
             )
             .oauth2ResourceServer(oauth2 -> oauth2

@@ -78,12 +78,31 @@ public class LoggingGlobalFilter implements GlobalFilter, Ordered {
 
         log.info("[{}] Incoming request: {} {} from {}", requestId, method, fullPath, clientIp);
 
-        // Obtenemos el Authentication (si existe) desde el contexto reactivo
-        return ReactiveSecurityContextHolder.getContext()
-            .map(SecurityContext::getAuthentication)
-            .defaultIfEmpty(null)
-            .flatMap(auth -> {
+        // Ejecutar el chain.filter una única vez y adjuntar hooks comunes
+        var filtered = chain.filter(mutatedExchange)
+            .doOnSuccess(ignored -> {
+                long duration = System.currentTimeMillis() - startTime;
+                var status = mutatedExchange.getResponse().getStatusCode();
+                log.info("[{}] Request completed in {} ms with status: {}",
+                        requestId, duration, status);
+            })
+            .doOnError(throwable -> {
+                long duration = System.currentTimeMillis() - startTime;
+                var status = mutatedExchange.getResponse().getStatusCode();
+                log.error("[{}] Request failed in {} ms with status: {} - error: {}",
+                        requestId, duration, status, throwable.toString());
+            })
+            .doFinally(signalType -> {
+                // Limpiamos el MDC para no contaminar otros threads/requests
+                MDC.remove(MDC_REQUEST_ID);
+            });
 
+        // Obtenemos el Authentication (si existe) desde el contexto reactivo.
+        // Evitamos defaultIfEmpty(null) (provocaba NPE). En su lugar usamos
+        // flatMap + switchIfEmpty para cubrir ambos casos.
+        return ReactiveSecurityContextHolder.getContext()
+            .flatMap(ctx -> {
+                var auth = ctx.getAuthentication();
                 if (auth != null && auth.isAuthenticated()) {
                     String username = auth.getName();
                     Collection<? extends GrantedAuthority> authorities = auth.getAuthorities();
@@ -98,25 +117,13 @@ public class LoggingGlobalFilter implements GlobalFilter, Ordered {
                 } else {
                     log.info("[{}] Unauthenticated request", requestId);
                 }
-
-                return chain.filter(mutatedExchange)
-                    .doOnSuccess(ignored -> {
-                        long duration = System.currentTimeMillis() - startTime;
-                        var status = mutatedExchange.getResponse().getStatusCode();
-                        log.info("[{}] Request completed in {} ms with status: {}",
-                                requestId, duration, status);
-                    })
-                    .doOnError(throwable -> {
-                        long duration = System.currentTimeMillis() - startTime;
-                        var status = mutatedExchange.getResponse().getStatusCode();
-                        log.error("[{}] Request failed in {} ms with status: {} - error: {}",
-                                requestId, duration, status, throwable.toString());
-                    })
-                    .doFinally(signalType -> {
-                        // Limpiamos el MDC para no contaminar otros threads/requests
-                        MDC.remove(MDC_REQUEST_ID);
-                    });
-            });
+                return filtered;
+            })
+            .switchIfEmpty(Mono.defer(() -> {
+                // No hay contexto de seguridad: tratamos como request no autenticada
+                log.info("[{}] Unauthenticated request", requestId);
+                return filtered;
+            }));
     }
 
     @Override

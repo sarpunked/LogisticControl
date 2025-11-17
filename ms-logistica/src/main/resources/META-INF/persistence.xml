@@ -10,33 +10,33 @@
     <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
     <!-- Entidades gestionadas -->
-    <class>com.tpi.logistica.domain.Cliente</class>
-    <class>com.tpi.logistica.domain.Ubicacion</class>
-    <class>com.tpi.logistica.domain.Deposito</class>
-    <class>com.tpi.logistica.domain.Contenedor</class>
-    <class>com.tpi.logistica.domain.EstadoSolicitud</class>
-    <class>com.tpi.logistica.domain.Solicitud</class>
-    <class>com.tpi.logistica.domain.Ruta</class>
-    <class>com.tpi.logistica.domain.EstadoTramo</class>
-    <class>com.tpi.logistica.domain.TipoTramo</class>
-    <class>com.tpi.logistica.domain.Tramo</class>
-    <class>com.tpi.logistica.domain.EventoTramo</class>
-    <class>com.tpi.logistica.domain.EstadiaDeposito</class>
+    <class>backend.noche._k8.ms_logistica.entidades.Cliente</class>
+    <class>backend.noche._k8.ms_logistica.entidades.Ubicacion</class>
+    <class>backend.noche._k8.ms_logistica.entidades.Deposito</class>
+    <class>backend.noche._k8.ms_logistica.entidades.Contenedor</class>
+    <class>backend.noche._k8.ms_logistica.entidades.EstadoSolicitud</class>
+    <class>backend.noche._k8.ms_logistica.entidades.Solicitud</class>
+    <class>backend.noche._k8.ms_logistica.entidades.Ruta</class>
+    <class>backend.noche._k8.ms_logistica.entidades.EstadoTramo</class>
+    <class>backend.noche._k8.ms_logistica.entidades.TipoTramo</class>
+    <class>backend.noche._k8.ms_logistica.entidades.Tramo</class>
+    <class>backend.noche._k8.ms_logistica.entidades.EventoTramo</class>
+    <class>backend.noche._k8.ms_logistica.entidades.EstadiaDeposito</class>
 
     <properties>
       <!-- JDBC -->
       <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
-      <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/tpi_logistica"/>
-      <property name="jakarta.persistence.jdbc.user" value="tpi_user"/>
-      <property name="jakarta.persistence.jdbc.password" value="tpi_password"/>
+      <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://postgres:5432/backend_db"/>
+      <property name="jakarta.persistence.jdbc.user" value="admin"/>
+      <property name="jakarta.persistence.jdbc.password" value="admin123"/>
 
       <!-- Hibernate -->
       <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
       <property name="hibernate.show_sql" value="false"/>
       <property name="hibernate.format_sql" value="true"/>
 
-      <!-- No generamos DDL automáticamente (usamos el script provisto arriba) -->
-      <property name="hibernate.hbm2ddl.auto" value="none"/>
+      <!-- Hibernate actualiza DDL automáticamente -->
+      <property name="hibernate.hbm2ddl.auto" value="update"/>
 
       <!-- Schema por defecto -->
       <property name="hibernate.default_schema" value="logistica"/>

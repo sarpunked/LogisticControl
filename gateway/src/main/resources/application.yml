@@ -16,51 +16,8 @@ spring:
 
   cloud:
     gateway:
-      # IMPORTANTE: como tu pom usa spring-cloud-starter-gateway-server-webmvc,
-      # la configuración va bajo "gateway.mvc"
-      mvc:
-        routes:
-          # ==========================
-          # Microservicio LOGÍSTICA
-          # ==========================
-          - id: logistica-service
-            uri: http://ms-logistica:8083
-            predicates:
-              - Path=/api/logistica/**
-            filters:
-              - StripPrefix=1
-              - name: CircuitBreaker
-                args:
-                  name: logisticaCB
-                  fallbackUri: forward:/fallback/logistica
-
-          # ==========================
-          # Microservicio FLOTA
-          # ==========================
-          - id: flota-service
-            uri: http://ms-flota:8082
-            predicates:
-              - Path=/api/flota/**
-            filters:
-              - StripPrefix=1
-              - name: CircuitBreaker
-                args:
-                  name: flotaCB
-                  fallbackUri: forward:/fallback/flota
-
-          # ==========================
-          # Microservicio COSTOS
-          # ==========================
-          - id: costo-service
-            uri: http://ms-costos:8081
-            predicates:
-              - Path=/api/costos/**
-            filters:
-              - StripPrefix=1
-              - name: CircuitBreaker
-                args:
-                  name: costosCB
-                  fallbackUri: forward:/fallback/costos
+      # Las rutas ahora están definidas en GatewayConfig.java
+      # Esto evita problemas de parsing en YAML con StripPrefix
 
 management:
   endpoints:
@@ -68,8 +25,7 @@ management:
       exposure:
         include: health,info
 
-# URLs que usa el AggregatedOpenApiController (podés no ponerlas,
-# tiene defaults; pero así quedan alineadas con docker-compose)
+# URLs que usa el AggregatedOpenApiController
 services:
   logistica:
     api-docs-url: http://ms-logistica:8083/v3/api-docs
