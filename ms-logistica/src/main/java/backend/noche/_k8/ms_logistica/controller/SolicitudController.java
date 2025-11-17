@@ -99,7 +99,7 @@ public class SolicitudController {
     // ============================================
     @GetMapping("/{id}/ruta")
     @PreAuthorize("hasAnyRole('CLIENTE', 'ADMINISTRADOR')")
-    public ResponseEntity<?> obtenerRuta(@PathVariable Long id) {
+    public ResponseEntity<Map<String, Object>> obtenerRuta(@PathVariable Long id) {
 
         Ruta ruta = rutaRepo.findBySolicitudId(id)
                 .orElseThrow(() -> new RuntimeException("Ruta no encontrada"));

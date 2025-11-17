@@ -91,6 +91,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: admin123
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       SERVER_PORT: 8083
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
     depends_on:
       postgres:
         condition: service_healthy
@@ -103,7 +104,6 @@ services:
     container_name: keycloak
     command: 
       - start-dev
-      - --import-realm
     environment:
       # Config BD (usa el postgres que ya tenés)
       KC_DB: postgres
@@ -115,6 +115,12 @@ services:
       # Usuario admin de Keycloak
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: admin123
+      
+      # Configurar los hostnames para que funcione tanto desde afuera como desde adentro
+      KC_HOSTNAME: localhost
+      KC_HOSTNAME_PORT: 8084
+      KC_HOSTNAME_STRICT_HTTPS: false
+      KC_PROXY: edge
 
     ports:
       - "8084:8080"   # afuera usás 8084, adentro sigue siendo 8080

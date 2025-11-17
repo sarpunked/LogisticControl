@@ -1,0 +1,304 @@
+{
+  "info": {
+    "_postman_id": "tp-backend-collection",
+    "name": "TP Backend - Pruebas Completas",
+    "description": "Colección Postman para probar todos los endpoints del backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1️⃣ AUTENTICACIÓN - Obtener Token",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "client_id",
+              "value": "tpi-api-gateway",
+              "type": "text"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "admin123",
+              "type": "text"
+            },
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8084/realms/tpi-realm/protocol/openid-connect/token",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8084",
+          "path": [
+            "realms",
+            "tpi-realm",
+            "protocol",
+            "openid-connect",
+            "token"
+          ]
+        },
+        "description": "Obtén un JWT válido para usar en los demás endpoints"
+      },
+      "response": []
+    },
+    {
+      "name": "2️⃣ ms-logistica - Crear Solicitud",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text",
+            "description": "Pega el token obtenido del endpoint anterior"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cliente\": {\n    \"nombre\": \"Juan\",\n    \"apellido\": \"Pérez\",\n    \"email\": \"juan@example.com\",\n    \"telefono\": \"+54 11 2345-6789\"\n  },\n  \"contenedor\": {\n    \"pesoKg\": 500,\n    \"volumenM3\": 10\n  },\n  \"origen\": {\n    \"direccion\": \"Buenos Aires, Argentina\",\n    \"lat\": -34.6037,\n    \"lng\": -58.3816\n  },\n  \"destino\": {\n    \"direccion\": \"Rosario, Santa Fe\",\n    \"lat\": -32.9068,\n    \"lng\": -60.6318\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8083/solicitudes/crear",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "solicitudes",
+            "crear"
+          ]
+        },
+        "description": "Crea una nueva solicitud de logística"
+      },
+      "response": []
+    },
+    {
+      "name": "3️⃣ ms-logistica - Listar Solicitudes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8083/solicitudes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "solicitudes"
+          ]
+        },
+        "description": "Lista todas las solicitudes creadas"
+      },
+      "response": []
+    },
+    {
+      "name": "4️⃣ ms-logistica - Listar Clientes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8083/clientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "clientes"
+          ]
+        },
+        "description": "Lista todos los clientes registrados"
+      },
+      "response": []
+    },
+    {
+      "name": "5️⃣ ms-logistica - Listar Ubicaciones",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8083/ubicaciones",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "ubicaciones"
+          ]
+        },
+        "description": "Lista todas las ubicaciones"
+      },
+      "response": []
+    },
+    {
+      "name": "6️⃣ ms-logistica - Listar Rutas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8083/rutas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "rutas"
+          ]
+        },
+        "description": "Lista todas las rutas"
+      },
+      "response": []
+    },
+    {
+      "name": "7️⃣ ms-costos - Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/actuator/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "actuator",
+            "health"
+          ]
+        },
+        "description": "Verifica que ms-costos esté running"
+      },
+      "response": []
+    },
+    {
+      "name": "8️⃣ ms-flota - Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:18082/actuator/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "18082",
+          "path": [
+            "actuator",
+            "health"
+          ]
+        },
+        "description": "Verifica que ms-flota esté running"
+      },
+      "response": []
+    },
+    {
+      "name": "9️⃣ Keycloak Admin - Listar Usuarios",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8084/admin/realms/tpi-realm/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8084",
+          "path": [
+            "admin",
+            "realms",
+            "tpi-realm",
+            "users"
+          ]
+        },
+        "description": "Lista usuarios en Keycloak (requiere permisos admin)"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": "",
+      "type": "string",
+      "description": "Pega el access_token de la respuesta del endpoint de autenticación"
+    },
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
