@@ -7,6 +7,10 @@
 SELECT 'CREATE DATABASE backend_db'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'backend_db')\gexec
 
+-- Crear BD para Keycloak (separada para evitar conflictos)
+SELECT 'CREATE DATABASE keycloak_db'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'keycloak_db')\gexec
+
 -- Conectar a backend_db para crear esquemas
 \c backend_db;
 

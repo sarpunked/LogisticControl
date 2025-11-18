@@ -100,15 +100,16 @@ services:
     restart: unless-stopped
 
   keycloak:
-    image: quay.io/keycloak/keycloak:26.0
+    image: quay.io/keycloak/keycloak:25.0
     container_name: keycloak
     command: 
       - start-dev
+      - --import-realm
     environment:
-      # Config BD (usa el postgres que ya tenés)
+      # Config BD (usa base de datos separada)
       KC_DB: postgres
       KC_DB_URL_HOST: postgres
-      KC_DB_URL_DATABASE: backend_db
+      KC_DB_URL_DATABASE: keycloak_db
       KC_DB_USERNAME: admin
       KC_DB_PASSWORD: admin123
 
@@ -116,11 +117,12 @@ services:
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: admin123
       
-      # Configurar los hostnames para que funcione tanto desde afuera como desde adentro
-      KC_HOSTNAME: localhost
-      KC_HOSTNAME_PORT: 8084
-      KC_HOSTNAME_STRICT_HTTPS: false
-      KC_PROXY: edge
+      # Configuración de hostname simplificada
+      KC_HOSTNAME_STRICT: false
+      KC_HTTP_ENABLED: true
+      
+      # Forzar sobrescritura en la importación
+      KEYCLOAK_IMPORT: /opt/keycloak/data/import/tpi-realm.json
 
     ports:
       - "8084:8080"   # afuera usás 8084, adentro sigue siendo 8080
