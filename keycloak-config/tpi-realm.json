@@ -36,14 +36,11 @@
       "clientId": "tpi-api-gateway",
       "name": "TPI API Gateway",
       "enabled": true,
-      "clientAuthenticatorType": "client-secret",
-      "publicClient": false,
-      "serviceAccountsEnabled": true,
+      "publicClient": true,
       "directAccessGrantsEnabled": true,
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "protocol": "openid-connect",
-      "secret": "tpi-gateway-secret",
       "redirectUris": [
         "http://localhost:8080/*",
         "http://localhost:8084/*",
@@ -76,6 +73,25 @@
     }
   ],
   "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "admin@example.com",
+      "firstName": "Admin",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ADMINISTRADOR",
+        "user"
+      ]
+    },
     {
       "username": "cliente1",
       "enabled": true,
