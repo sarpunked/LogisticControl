@@ -49,84 +49,44 @@ public class SecurityConfig {
 
     /**
      * Cadena de filtros de seguridad para Spring WebFlux (reactivo).
-     */
-    @Bean
-    public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http) {
-        return http
-            // API stateless con JWT, no usamos CSRF
-            .csrf(ServerHttpSecurity.CsrfSpec::disable)
-            
-            .authorizeExchange(auth -> auth
-                // =====================
-                // Endpoints PÚBLICOS
-                // =====================
-                // Actuator (healthcheck)
-                .pathMatchers("/actuator/**", "/actuator/health/**").permitAll()
+     */@Bean
+public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http) {
 
-                // Swagger / OpenAPI
-                .pathMatchers(
-                    "/swagger-ui.html",
-                    "/swagger-ui/**",
-                    "/v3/api-docs/**",
-                    "/webjars/**"
-                ).permitAll()
+    return http
+        .csrf(ServerHttpSecurity.CsrfSpec::disable)
+        .httpBasic(ServerHttpSecurity.HttpBasicSpec::disable)
+        .formLogin(ServerHttpSecurity.FormLoginSpec::disable)
 
-                // CORS preflight
-                .pathMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+        .authorizeExchange(auth -> auth
+            // SWAGGER COMPLETO
+            .pathMatchers(
+                "/swagger-ui.html",
+                "/swagger-ui/",
+                "/swagger-ui/index.html",
+                "/swagger-ui/**",
+                "/v3/api-docs",
+                "/v3/api-docs/**",
+                "/v3/api-docs/swagger-config",
+                "/webjars/**"
+            ).permitAll()
 
-                // =====================
-                // REGLAS DE NEGOCIO
-                // =====================
+            // ACTUATOR
+            .pathMatchers("/actuator/**", "/actuator/health/**").permitAll()
 
-                // --- CLIENTE ---
-                .pathMatchers(HttpMethod.GET, "/api/logistica/clientes/**")
-                    .hasAnyRole(ROLE_CLIENTE, ROLE_ADMINISTRADOR)
+            // CORS PREFLIGHT
+            .pathMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                .pathMatchers(HttpMethod.POST, "/api/logistica/pedidos/**")
-                    .hasAnyRole(ROLE_CLIENTE, ROLE_ADMINISTRADOR)
+            // RESTO = JWT
+            .anyExchange().authenticated()
+        )
 
-                .pathMatchers(HttpMethod.GET, "/api/logistica/seguimiento/**")
-                    .hasAnyRole(ROLE_CLIENTE, ROLE_ADMINISTRADOR)
+        .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> 
+            jwt.jwtAuthenticationConverter(grantedAuthoritiesExtractor())
+        ))
 
-                .pathMatchers(HttpMethod.GET, "/api/costos/**")
-                    .hasAnyRole(ROLE_CLIENTE, ROLE_ADMINISTRADOR)
+        .build();
+}
 
-                // --- ADMINISTRADOR ---
-                .pathMatchers("/api/logistica/ciudades/**",
-                              "/api/logistica/depositos/**",
-                              "/api/flota/camiones/**",
-                              "/api/logistica/contenedores/**",
-                              "/api/costos/tarifas/**")
-                    .hasRole(ROLE_ADMINISTRADOR)
-
-                .pathMatchers(HttpMethod.POST, "/api/flota/tramos/asignar/**")
-                    .hasRole(ROLE_ADMINISTRADOR)
-
-                .pathMatchers(HttpMethod.POST, "/api/costos/tarifas/**")
-                    .hasRole(ROLE_ADMINISTRADOR)
-                .pathMatchers(HttpMethod.PUT, "/api/costos/tarifas/**")
-                    .hasRole(ROLE_ADMINISTRADOR)
-
-                // --- TRANSPORTISTA ---
-                .pathMatchers(HttpMethod.GET, "/api/flota/tramos/asignados/**")
-                    .hasAnyRole(ROLE_TRANSPORTISTA, ROLE_ADMINISTRADOR)
-
-                .pathMatchers(HttpMethod.POST, "/api/flota/tramos/inicio/**")
-                    .hasAnyRole(ROLE_TRANSPORTISTA, ROLE_ADMINISTRADOR)
-                .pathMatchers(HttpMethod.POST, "/api/flota/tramos/fin/**")
-                    .hasAnyRole(ROLE_TRANSPORTISTA, ROLE_ADMINISTRADOR)
-
-                // Cualquier otro endpoint requiere autenticación
-                .anyExchange().authenticated()
-            )
-
-            // OAuth2 Resource Server con JWT de Keycloak
-            .oauth2ResourceServer(oauth2 -> oauth2
-                .jwt(jwt -> jwt.jwtAuthenticationConverter(grantedAuthoritiesExtractor()))
-            )
-
-            .build();
-    }
 
     /**
      * Converter reactivo que transforma el Jwt de Keycloak en Authentication

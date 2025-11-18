@@ -1,0 +1,62 @@
+-- =========================================================================
+-- 02b-create-flota.sql
+-- Crea las tablas para el microservicio de Flota
+-- =========================================================================
+
+\c backend_db;
+CREATE SCHEMA IF NOT EXISTS flota;
+SET search_path TO flota;
+
+-- =========================================================================
+-- Secuencias
+-- =========================================================================
+CREATE SEQUENCE IF NOT EXISTS SEQ_TRANSPORTISTA START 1;
+CREATE SEQUENCE IF NOT EXISTS SEQ_CAMION START 1;
+CREATE SEQUENCE IF NOT EXISTS SEQ_BLOQUEO_DISP START 1;
+
+-- =========================================================================
+-- Tabla: TRANSPORTISTA
+-- =========================================================================
+CREATE TABLE IF NOT EXISTS TRANSPORTISTA (
+    ID_TRANSPORTISTA INTEGER PRIMARY KEY DEFAULT NEXTVAL('SEQ_TRANSPORTISTA'),
+    NOMBRE VARCHAR(255) NOT NULL,
+    TELEFONO VARCHAR(20),
+    CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UPDATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- =========================================================================
+-- Tabla: CAMION
+-- =========================================================================
+CREATE TABLE IF NOT EXISTS CAMION (
+    ID_CAMION INTEGER PRIMARY KEY DEFAULT NEXTVAL('SEQ_CAMION'),
+    ID_TRANSPORTISTA INTEGER NOT NULL REFERENCES TRANSPORTISTA(ID_TRANSPORTISTA),
+    DOMINIO VARCHAR(20) NOT NULL UNIQUE,
+    CAPACIDAD_PESO_KG DECIMAL(10,2) NOT NULL,
+    CAPACIDAD_VOLUMEN_M3 DECIMAL(10,3) NOT NULL,
+    COSTO_BASE_KM DECIMAL(10,2) NOT NULL,
+    CONSUMO_PROM_LITROS_KM DECIMAL(5,4) NOT NULL,
+    DISPONIBLE BOOLEAN DEFAULT true,
+    CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UPDATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS IDX_CAMION_TRANSPORTISTA ON CAMION(ID_TRANSPORTISTA);
+CREATE INDEX IF NOT EXISTS IDX_CAMION_DISPONIBLE ON CAMION(DISPONIBLE);
+
+-- =========================================================================
+-- Tabla: BLOQUEO_DISPONIBILIDAD
+-- =========================================================================
+CREATE TABLE IF NOT EXISTS BLOQUEO_DISPONIBILIDAD (
+    ID_BLOQUEO INTEGER PRIMARY KEY DEFAULT NEXTVAL('SEQ_BLOQUEO_DISP'),
+    ID_CAMION INTEGER NOT NULL REFERENCES CAMION(ID_CAMION),
+    ID_TRAMO INTEGER,
+    DESDE TIMESTAMP NOT NULL,
+    HASTA TIMESTAMP,
+    MOTIVO VARCHAR(500),
+    CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UPDATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS IDX_BLOQUEO_CAMION ON BLOQUEO_DISPONIBILIDAD(ID_CAMION);
+CREATE INDEX IF NOT EXISTS IDX_BLOQUEO_DESDE ON BLOQUEO_DISPONIBILIDAD(DESDE);
