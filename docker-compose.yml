@@ -62,7 +62,7 @@ services:
       dockerfile: Dockerfile
     container_name: ms-flota
     ports:
-      - "18082:8082"    # Puerto host distinto para evitar conflicto
+      - "8082:8082"
     environment:
       SPRING_PROFILES_ACTIVE: docker
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/backend_db

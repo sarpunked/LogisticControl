@@ -1,3 +1,57 @@
 .vscode
 .idea/
-/.idea/
+/idea/
+
+# Java/Maven
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven
+/target/
+/logs/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA
+*.iml
+*.iws
+out/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
+
+# Docker
+**/docker-data/
+**/postgres-data/
+**/postgres_data/
+**/keycloak-data/
+
+# Node (por si hay scripts front)
+node_modules/
+
+# Test/coverage
+coverage/
+
+# Misc
+*.swp
+*.swo
+
+# Ignore generated database/init files
+postgres-init/*.sql
+!postgres-init/README.md
+
+# Ignore secrets
+**/secrets.env
